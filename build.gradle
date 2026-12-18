@@ -1,0 +1,37 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+base { archivesName = 'global-horns' }
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'global_horns_test'
+		enableClientGameTests = false
+		eula = false
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+	// Only the automated tests use Fabric API. The mod itself does not need it.
+	modGametestImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property 'version', version
+	filesMatching('fabric.mod.json') { expand 'version': version }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar { from('LICENSE') { rename { "${it}_global-horns" } } }

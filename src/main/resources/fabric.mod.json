@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "global_horns",
+  "version": "${version}",
+  "name": "Global Horns",
+  "description": "Goat horns are heard by every player on the server, at any distance and in any dimension.",
+  "authors": ["Harp"],
+  "license": "MIT",
+  "environment": "*",
+  "mixins": ["global_horns.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}

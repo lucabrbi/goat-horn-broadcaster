@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "global_horns_test",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": { "fabric-gametest": ["dev.harp.globalhorns.test.HornTest"] }
+}
